@@ -1,0 +1,40 @@
+
+name: Build d&b Amps V2 Offline Package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Yarn
+        run: |
+          npm install --global yarn@1.22.22
+
+      - name: Install module dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build Companion module package
+        run: yarn companion-module-build
+
+      - name: Verify package
+        run: |
+          ls -lah
+          test -f dbaudiotechnik-amps-2.0.0.tgz
+
+      - name: Upload finished package
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbaudiotechnik-amps-V2
+          path: dbaudiotechnik-amps-2.0.0.tgz
+          if-no-files-found: error
