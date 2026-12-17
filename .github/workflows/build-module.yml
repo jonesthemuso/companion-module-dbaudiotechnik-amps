@@ -28,8 +28,10 @@ jobs:
       - name: Build package
         run: yarn companion-module-build
 
-      - name: Upload package
+      - - name: Upload package
         uses: actions/upload-artifact@v4
         with:
           name: dbaudiotechnik-amps-package
-          path: "*.tgz"
+          path: |
+            *.tgz
+            pkg.tgz
